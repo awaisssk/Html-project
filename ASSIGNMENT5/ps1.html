@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Cards</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: white;
+            width: 230px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-card h3 {
+            color: #333;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Products</h1>
+
+    <div id="product-container"></div>
+
+    <script>
+
+        // Step 1: Create product data
+        const products = [
+            {
+                name: "Laptop",
+                category: "Electronics",
+                price: 55000,
+                rating: 4.5,
+                description: "High performance laptop.",
+                image: "https://encrypted-tbn0.gstatic.com/httpsimages?q=tbn:ANd9GcTB7om_aj41kKe77dLNy-d-zcxGZ9K6WR3jcPDYy5w8moW3dTxzY9pxFQM&s=10"
+            },
+
+            {
+                name: "Headphones",
+                category: "Accessories",
+                price: 1500,
+                rating: 4.2,
+                description: "Wireless headphones with clear sound.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTldCKbbMq6iJO70ifIGtJTtqPjcwbm9sRfi9-ZTImuIw&s"
+            },
+
+            {
+                name: "Smart Watch",
+                category: "Gadgets",
+                price: 2500,
+                rating: 4.7,
+                description: "Smart watch with fitness tracking.",
+                image: "https://rukminim3.flixcart.com/image/480/640/xif0q/shopsy-smartwatch/a/s/z/1-44-android-ios-android-smart-watch-men-4g-network-bt-call-gps-original-imagvy24dhbhe8zx.jpeg?q=90"
+            }
+        ];
+
+        // Step 2: Select the product container
+        const container = document.getElementById("product-container");
+
+        // Step 3: Create cards dynamically
+        products.forEach(function(product) {
+
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
+
+            const name = document.createElement("h3");
+            name.textContent = product.name;
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + product.category;
+
+            const price = document.createElement("p");
+            price.className = "price";
+            price.textContent = "Price: ₹" + product.price;
+
+            const rating = document.createElement("p");
+            rating.textContent = "Rating: " + product.rating + " / 5 ⭐";
+
+            const description = document.createElement("p");
+            description.textContent = product.description;
+
+            const button = document.createElement("button");
+            button.textContent = "Buy Now";
+
+            button.addEventListener("click", function() {
+                alert("You selected " + product.name);
+            });
+
+            // Step 4: Add elements to the card
+            card.append(
+                img,
+                name,
+                category,
+                price,
+                rating,
+                description,
+                button
+            );
+
+            // Step 5: Add card to the webpage
+            container.appendChild(card);
+
+        });
+
+    </script>
+
+</body>
+</html>

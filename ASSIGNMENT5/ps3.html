@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:lightcyan;
+        
+        }
+        header{
+            background-color: #25245c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+       nav{
+        background-color: aliceblue;
+        padding: 15px;
+        text-align: center;
+       }
+       nav a{
+        font-weight: bold;
+       }
+       nav a:hover{
+        color: blueviolet;
+       }
+       main{
+        width: 90%;
+        max-width: 1100px;
+        margin: 25px;
+       }
+       section, article, aside{
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+       }
+       img{
+            width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            margin-top: 15px;
+       }
+       h2{
+        color: #25245c;
+       }
+       video, audio, iframe {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            border: 1px solid ;
+            border-radius: 5px;
+            font-size: 15px;
+         }
+         button {
+            background-color: #38377e;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #25245c;
+        }
+        footer {
+            background-color: #25245c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header id="home">
+        <h1>ITM College Fest 2026</h1> 
+        <p>Learn | Explore | Celebrate</p>
+        <p>Welcome to our annual college festival</p>   
+    </header>
+    <nav>
+        <a href="">Home</a>
+        <a href="">Events</a>
+        <a href="">Gallery</a>
+        <a href="">Register</a>
+        <a href="">Contact</a>
+    </nav>
+    <main>
+        <section id="event">
+            <h2>About Our Event</h2>
+            <article>
+                <h3>Annual college fest 2026</h3>
+            <p>
+                Join us for our exciting college festival filled with 
+                fun activities,comprtitions,music,dance and creativity
+            </p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZob4H_RNvvoBuncl1Mu9lheLDhJ5c1vXMF_vUv_emCg&s" alt="College festival clebration" class="event-image">
+            <h3>Event Schedule</h3>
+            <p>10:00am-Opening Ceremony</p>
+            <p>11:00am-Coding Competition</p>
+            <p>01:00pm-Dance Competiton</p>
+            <p>03:00pm-Music Competition</p>
+            <p>05:00pm-Prize Distribution</p>
+
+            <h3>Venue Details</h3>
+            <p>ITM university,Navi Mumbai</p>
+            <p>Date: 20 December 2026</p>
+            </article>
+        </section>
+        <section id="gallery">
+            <h2>Event Gallery</h2>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpQhr-91TV-tzMXPzGaFScGauzp7vY5wOgDBs7pQ2sLA&s=10" alt="">
+            <h3>Promotional video</h3>
+            <video src=""></video>
+
+            <h3>Welcome Audio Messages</h3>
+            <audio src=""></audio>
+        </section>
+        <section id="map">
+            <h2>Our Location</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.692375253301!2d73.06399350000002!3d19.03327249999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c3da3f19d2db%3A0x5c7077ac7d59acb0!2sITM%20Skills%20University%2C%20Navi%20Mumbai!5e0!3m2!1sen!2sin!4v1794558998226!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
+        <aside>
+            <h2>Important Information</h2>
+            <p></p>
+            <p></p>
+            <p></p>
+            <p></p>
+
+        </aside>
+        <section id="registor">
+            <h2>Student Registration Form</h2>
+            <form >
+                <label >Full Name</label>
+                <input type="text" name="full name" placeholder="Enter your fullname" >
+                <br><br>
+                <label >Email</label>
+                <input type="email"  placeholder="Enter your Email">
+                <br><br>
+                <label >Phone number</label>
+                <input type="tel" placeholder="enter phone number">
+                <br><br>
+                <label >College name</label>
+                <input type="text"  placeholder="Enter college name">
+                <br><br>
+                <label >Department</label>
+                <select>
+                    <option value="">Select Deparment</option>
+                    <option >Computer science</option>
+                    <option >Information Technology</option>
+                    <option >Buisness management</option>
+                    <option >Engineering</option>
+                    <option >Commerce</option>
+                </select>
+                <br><br>
+                <label >Select event</label>
+                <select >
+                    <option value="">Choose an event</option>
+                    <option > Coding competition </option>
+                    <option >Dance competition</option>
+                    <option >Singing Competition</option>
+                    <option >Art competition</option>
+                    <option >Sports competition</option>
+                </select>
+                <br><br>
+                <label >Gender</label>
+                <input type="radio">female
+                <input type="radio">male
+                <input type="radio">other
+                <br><br>
+                <label >Interests</label>
+                <input type="checkbox">Coding
+                <input type="checkbox">Music
+                <input type="checkbox">Dance
+                <input type="checkbox">Sports
+                <br><br>
+                <label >Date of birth</label>
+                <input type="date">
+                <br><br>
+                <label >Upload student id</label>
+                <br><br>
+                <label >Comments</label>
+                <input type="text" placeholder="write comment">
+                <br> <br>
+                <button type="submit">Register Now</button>
+            </form>
+
+        </section>
+
+    </main>
+
+     <footer id="contact">
+
+        <h3>Contact Us</h3>
+
+        <p>Email: events@itm.edu</p>
+        <p>Phone: 9876543210</p>
+
+        <p>2026 ITM College Fest. All Rights Reserved.</p>
+
+    </footer>
+</body>
+</html>
