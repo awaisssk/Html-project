@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Landing Page</title>
+
+    <style>
+     
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #000;
+            color: white;
+        }
+
+      
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            background:
+                linear-gradient(rgba(0,0,0,0.65),
+                rgba(0,0,0,0.85)),
+                url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600")
+                center/cover no-repeat;
+        }
+
+      
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .language {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 9px 15px;
+            border-radius: 4px;
+        }
+
+        .sign-in {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .sign-in:hover,
+        .get-started:hover {
+            background-color: #b20710;
+        }
+
+     
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 75vh;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            font-weight: 900;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Email Form */
+        .email-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 18px;
+            background: rgba(30,30,30,0.8);
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            min-width: 0;
+        }
+
+        .get-started {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 17px 25px;
+            font-size: 19px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Trending Section */
+        .trending {
+            padding: 50px 8%;
+            border-top: 5px solid #333;
+        }
+
+        .trending h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .movie-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .movie-card {
+            width: 180px;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.08);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .features {
+            padding: 50px 8%;
+            border-top: 5px solid #333;
+        }
+
+        .features h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .feature-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            flex: 1 1 220px;
+            min-height: 200px;
+            padding: 25px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25205b, #321b35);
+        }
+
+        .feature-box h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 8%;
+            border-top: 5px solid #333;
+            color: #aaa;
+        }
+
+        footer p {
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content h3 {
+                font-size: 20px;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-form input,
+            .get-started {
+                width: 100%;
+            }
+
+            .footer-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .language {
+                padding: 7px;
+            }
+
+            .sign-in {
+                padding: 8px 12px;
+            }
+
+            .movie-card {
+                width: 135px;
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <section class="hero">
+
+
+        <nav class="navbar">
+            <div class="logo">NETFLIX</div>
+
+            <div class="nav-right">
+                <select class="language">
+                    <option>English</option>
+                    <option>Hindi</option>
+                </select>
+
+                <button class="sign-in">Sign In</button>
+            </div>
+        </nav>
+
+     
+        <div class="hero-content">
+            <h1>Unlimited movies, TV shows and more</h1>
+
+            <h3>Starts at ₹200. Cancel at any time.</h3>
+
+            <p>
+                Ready to watch? Enter your email to create
+                or restart your membership.
+            </p>
+
+            <form class="email-form" onsubmit="startMembership(event)">
+                <input type="email"
+                       id="email"
+                       placeholder="Email address"
+                       required>
+
+                <button class="get-started" type="submit">
+                    Get Started &gt;
+                </button>
+            </form>
+        </div>
+    </section>
+
+
+    <section class="trending">
+        <h2>Trending Now</h2>
+
+        <div class="movie-container">
+
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+                     alt="Inception">
+            </div>
+
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg"
+                     alt="Your Name">
+            </div>
+
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
+                     alt="Oppenheimer">
+            </div>
+
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/8YFL5QQVPy3AgrEQxNYVSgiPEbe.jpg"
+                     alt="Movie poster">
+            </div>
+
+        </div>
+    </section>
+
+   
+    <section class="features">
+        <h2>More Reasons to Join</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-box">
+                <h3>Enjoy on your TV</h3>
+                <p>
+                    Watch on smart TVs, PlayStation,
+                    Xbox, Chromecast and more.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>Download your shows</h3>
+                <p>
+                    Save your favourite shows and
+                    movies to watch offline.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>Watch Everywhere</h3>
+                <p>
+                    Stream unlimited movies and
+                    TV shows on your devices.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>Create Profiles</h3>
+                <p>
+                    Enjoy entertainment with
+                    separate profiles for everyone.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <footer>
+        <p>Questions? Call 000-800-919-1694</p>
+
+        <div class="footer-links">
+            <a href="#">FAQ</a>
+            <a href="#">Help Centre</a>
+            <a href="#">Account</a>
+            <a href="#">Media Centre</a>
+            <a href="#">Investor Relations</a>
+            <a href="#">Jobs</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+
+        <br>
+        <p>Netflix India ( Landing Page)</p>
+    </footer>
+
+    <script>
+        function startMembership(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+
+            alert("Welcome! Your email is: " + email);
+        }
+    </script>
+
+</body>
+</html>
